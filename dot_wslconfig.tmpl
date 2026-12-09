@@ -1,4 +1,9 @@
 {{- if eq .chezmoi.os "windows" -}}
 [wsl2]
-memory={{ div (div ((output "wmic" "computersystem" "get" "totalphysicalmemory" "/Value" | trim | split "=")._1 | int ) 2 ) 1024 }}MB
+memory={{ div ( (output "pwsh" "-noni" "-nop" "-c" "(Get-CimInstance Win32_PhysicalMemory | Measure-Object -Property capacity -Sum).sum /1gb") | trim | int ) 2 }}GB
+networkingMode=Mirrored
+
+[experimental]
+hostAddressLoopback=true
+sparseVhd=true
 {{ end -}}

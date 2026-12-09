@@ -12,9 +12,12 @@
             "font": {
                 "face": "{{ $.terminal.font }} Nerd Font"
             },
-            // Enable Shell integration Features
+            // Enable marks on the scrollbar
             "showMarksOnScrollbar": true,
+            // Needed for both pwsh, CMD and bash shell integration
             "autoMarkPrompts": true,
+            // Add support for a right-click context menu
+            // You can also just bind the `showContextMenu` action
             "experimental.rightClickContextMenu": true,
         },{{ end }}
     ],
